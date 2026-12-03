@@ -190,18 +190,32 @@ h1 { margin: 9px 0 7px; font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; l
 }
 
 @media (max-width: 700px) {
-  .sidebar { position: static; width: auto; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 13px 18px; border-right: 0; border-bottom: 1px solid #eeeff4; }
-  .brand { margin: 0; font-size: 21px; }
+  .sidebar { position: static; width: auto; height: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid #eeeff4; }
+  .brand { margin: 0; font-size: 20px; }
   .brand-mark { width: 25px; height: 25px; }
   .nav-label, .sidebar-note, .profile { display: none; }
   .nav-list { display: flex; gap: 3px; margin: 0; }
-  .nav-link { width: auto; gap: 0; padding: 8px 6px; font-size: 10px; }
+  .nav-link { width: auto; min-height: 44px; gap: 0; padding: 9px 7px; font-size: 11px; }
   .nav-icon { display: none; }
-  .main-content { min-height: calc(100vh - 54px); margin: 0; padding: 0 18px 22px; }
-  .topbar { height: 59px; }
-  .demo-banner { align-items: flex-start; margin-top: 14px; }
+  .main-content { min-height: calc(100vh - 54px); margin: 0; padding: 0 16px 22px; }
+  .topbar { height: 62px; }
+  .icon-button { width: 40px; height: 40px; }
+  .demo-banner { align-items: flex-start; margin-top: 14px; padding: 12px; }
+  .demo-banner p { font-size: 12px; }
   .welcome-row { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px; }
   .streak-chip { margin: 0; }
+  .subtitle { font-size: 13px; }
+  .progress-caption { font-size: 10px; }
+  .daily-actions-note { font-size: 10px; }
+  .daily-action-row { min-height: 49px; }
+  .daily-action-copy strong { font-size: 10px; }
+  .daily-action-copy small { font-size: 9px; }
+  .action-button { min-height: 44px; font-size: 10px; }
+  .activity-item { min-height: 58px; }
+  .activity-copy strong { font-size: 11px; }
+  .activity-copy small { font-size: 10px; }
+  .primary-button { min-height: 44px; }
+  .text-button { min-height: 44px; }
   .view-panel { padding-top: 25px; }
   .learn-grid { grid-template-columns: 1fr; }
   .learn-card { min-height: 0; }
@@ -217,9 +231,14 @@ h1 { margin: 9px 0 7px; font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; l
   .checkin-card { min-height: 190px; }
   .activity-card { min-height: 200px; }
   .breadcrumbs { gap: 8px; }
-  .demo-pill { padding: 6px 7px; font-size: 8px; }
+  .demo-pill { padding: 6px 7px; font-size: 9px; }
   .topbar-actions { gap: 8px; }
   .page-footer { flex-direction: column; gap: 6px; }
+}
+
+@media (max-width: 360px) {
+  .sidebar { flex-wrap: wrap; }
+  .nav-list { flex: 1 0 100%; justify-content: space-between; }
 }
 
 @media (prefers-reduced-motion: reduce) {
