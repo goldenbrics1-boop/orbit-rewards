@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>Orbit — Rewards demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">o</span>
+          <span>orbit</span>
+        </a>
+
+        <p class="nav-label">Workspace</p>
+        <nav class="nav-list">
+          <button class="nav-link is-active" type="button" data-view="overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button class="nav-link" type="button" data-view="activity">
+            <span class="nav-icon" aria-hidden="true">↗</span> Activity
+          </button>
+          <button class="nav-link" type="button" data-view="milestones">
+            <span class="nav-icon" aria-hidden="true">◇</span> Milestones
+          </button>
+          <button class="nav-link" type="button" data-view="learn">
+            <span class="nav-icon" aria-hidden="true">＋</span> Learn
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="sparkle" aria-hidden="true">✦</span>
+          <p>Small steps add up.</p>
+          <span>Explore your progress at your own pace.</span>
+        </div>
+
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">JD</span>
+          <span class="profile-copy"><strong>Jamie Demo</strong><small>Sample account</small></span>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-pill"><span aria-hidden="true">●</span> DEMO MODE</span>
+            <button class="icon-button" type="button" aria-label="Demo information" id="info-button">i</button>
+          </div>
+        </header>
+
+        <div class="demo-banner" role="note">
+          <span class="banner-icon" aria-hidden="true">ⓘ</span>
+          <p><strong>Sample dashboard.</strong> Points and activity are fictional, have no cash value, and cannot be redeemed. Demo changes reset when you refresh.</p>
+        </div>
+
+        <section class="view-panel" id="overview-view" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR SAMPLE DASHBOARD</p>
+              <h1 id="welcome-title">A little progress, <span>a lot of momentum.</span></h1>
+              <p class="subtitle">Your sample rewards snapshot is looking good. Keep exploring the demo.</p>
+            </div>
+            <div class="streak-chip"><span aria-hidden="true">✦</span><strong id="streak-count">3 day streak</strong></div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="points-card">
+              <div class="card-heading">
+                <div>
+                  <span class="eyebrow light-eyebrow">YOUR SAMPLE BALANCE</span>
+                  <h2><span id="points-total">1,240</span> <small>pts</small></h2>
+                </div>
+                <span class="coin-icon" aria-hidden="true">✦</span>
+              </div>
+              <div class="points-footer">
+                <span><span class="trend-arrow" aria-hidden="true">↗</span> <strong>+180 pts</strong> <span>this week</span></span>
+                <span class="sample-label">SAMPLE ONLY</span>
+              </div>
+              <div class="card-glow" aria-hidden="true"></div>
+            </article>
+
+            <article class="level-card">
+              <div class="section-title">
+                <div><p class="eyebrow">YOUR JOURNEY</p><h2>Level progress</h2></div>
+                <span class="level-badge">LEVEL 02</span>
+              </div>
+              <div class="level-row">
+                <div><strong>Silver</strong><span>Current level</span></div>
+                <div class="next-level"><strong>Gold</strong><span>Next level</span></div>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Progress to Gold level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+                <span id="level-progress"></span>
+              </div>
+              <div class="progress-caption"><span><strong id="progress-percent">45%</strong> completed</span><span id="points-to-next">550 pts to go</span></div>
+            </article>
+
+            <article class="daily-actions-card">
+              <div class="section-title">
+                <div><p class="eyebrow">DAILY DEMO ACTIONS</p><h2>Choose a small step</h2></div>
+                <span class="sample-label">SAMPLE ONLY</span>
+              </div>
+              <p class="daily-actions-note">Each action can add sample points once per session.</p>
+              <div class="daily-action-row">
+                <span class="action-symbol icon-mint" aria-hidden="true">✦</span>
+                <span class="daily-action-copy"><strong>Daily check-in</strong><small>Quick hello</small></span>
+                <button class="action-button" id="checkin-button" type="button">+25 pts</button>
+              </div>
+              <div class="daily-action-row">
+                <span class="action-symbol icon-violet" aria-hidden="true">⌂</span>
+                <span class="daily-action-copy"><strong>Review safety basics</strong><small>Learn account safety</small></span>
+                <button class="action-button" id="safety-action-button" type="button">+15 pts</button>
+              </div>
+              <p class="button-feedback" id="daily-action-feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="activity-card">
+              <div class="section-title">
+                <div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your latest moments</h2></div>
+                <button class="text-button" type="button" data-view="activity">View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="activity-list" id="recent-activity">
+                <div class="activity-item">
+                  <span class="activity-icon icon-violet" aria-hidden="true">✦</span>
+                  <span class="activity-copy"><strong>Weekly welcome</strong><small>Today · 9:42 AM</small></span>
+                  <strong class="activity-amount">+100 pts</strong>
+                </div>
+                <div class="activity-item">
+                  <span class="activity-icon icon-mint" aria-hidden="true">✓</span>
+                  <span class="activity-copy"><strong>Profile completed</strong><small>Yesterday · 4:18 PM</small></span>
+                  <strong class="activity-amount">+50 pts</strong>
+                </div>
+                <div class="activity-item">
+                  <span class="activity-icon icon-peach" aria-hidden="true">◇</span>
+                  <span class="activity-copy"><strong>First steps</strong><small>Oct 14 · 11:06 AM</small></span>
+                  <strong class="activity-amount">+30 pts</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-panel" id="activity-view" aria-labelledby="activity-title" hidden>
+          <div class="page-intro"><p class="eyebrow">YOUR TIMELINE</p><h1 id="activity-title">Activity</h1><p class="subtitle">A sample history of actions in this demo.</p></div>
+          <article class="activity-card full-card">
+            <div class="section-title"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>All moments</h2></div><span class="sample-label">SAMPLE ONLY</span></div>
+            <div class="activity-list" id="all-activity">
+              <div class="activity-item"><span class="activity-icon icon-violet" aria-hidden="true">✦</span><span class="activity-copy"><strong>Weekly welcome</strong><small>Today · 9:42 AM</small></span><strong class="activity-amount">+100 pts</strong></div>
+              <div class="activity-item"><span class="activity-icon icon-mint" aria-hidden="true">✓</span><span class="activity-copy"><strong>Profile completed</strong><small>Yesterday · 4:18 PM</small></span><strong class="activity-amount">+50 pts</strong></div>
+              <div class="activity-item"><span class="activity-icon icon-peach" aria-hidden="true">◇</span><span class="activity-copy"><strong>First steps</strong><small>Oct 14 · 11:06 AM</small></span><strong class="activity-amount">+30 pts</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view-panel" id="milestones-view" aria-labelledby="milestones-title" hidden>
+          <div class="page-intro"><p class="eyebrow">KEEP EXPLORING</p><h1 id="milestones-title">Milestones</h1><p class="subtitle">Sample progress levels. These points are fictional and have no cash value.</p></div>
+          <article class="milestone-card">
+            <div class="milestone-top"><span class="milestone-icon" aria-hidden="true">◇</span><span class="level-badge">LEVEL 02</span></div>
+            <p class="eyebrow">CURRENT LEVEL</p><h2>Silver</h2>
+            <p class="milestone-copy">You’re making steady progress. Try the demo action below to see how the progress indicator responds.</p>
+            <div class="progress-track large-track" role="progressbar" aria-label="Progress to Gold level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><span id="milestone-progress"></span></div>
+            <div class="progress-caption"><span><strong id="milestone-percent">45%</strong> completed</span><span id="milestone-points">550 pts to go</span></div>
+            <button class="primary-button sample-action" id="sample-progress-button" type="button">Preview sample progress <span aria-hidden="true">→</span></button>
+            <p class="button-feedback" id="milestone-feedback" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <section class="view-panel" id="learn-view" aria-labelledby="learn-title" hidden>
+          <div class="page-intro"><p class="eyebrow">GETTING STARTED</p><h1 id="learn-title">A few account-safety basics</h1><p class="subtitle">A short educational walkthrough. This demo does not create accounts or wallets.</p></div>
+          <div class="learn-grid">
+            <article class="learn-card">
+              <span class="learn-number">01</span>
+              <h2>Use unique credentials</h2>
+              <p>Use a long, unique password for each service. A password manager can help you create and store them.</p>
+            </article>
+            <article class="learn-card">
+              <span class="learn-number">02</span>
+              <h2>Protect sign-in</h2>
+              <p>Turn on multi-factor authentication where available. Never share passwords or one-time verification codes.</p>
+            </article>
+            <article class="learn-card">
+              <span class="learn-number">03</span>
+              <h2>Check before you click</h2>
+              <p>Verify the site address and use trusted sources for software. Never share recovery phrases with anyone.</p>
+            </article>
+          </div>
+          <article class="lesson-complete-card">
+            <div><p class="eyebrow">SAMPLE ACTION</p><h2>Finished reviewing the tips?</h2><p>Mark this lesson complete to preview +15 fictional points. No account data is saved.</p></div>
+            <button class="primary-button lesson-button" id="lesson-complete-button" type="button">Mark lesson complete <span class="button-points">+15 pts</span></button>
+          </article>
+          <p class="button-feedback" id="lesson-feedback" aria-live="polite"></p>
+        </section>
+
+        <footer class="page-footer"><span>Orbit Rewards · Interactive concept</span><span>Fictional demo · No real rewards or transactions</span></footer>
+      </main>
+    </div>
+
+    <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close dialog">×</button>
+        <span class="dialog-icon" aria-hidden="true">ⓘ</span>
+        <p class="eyebrow">ABOUT THIS PROTOTYPE</p>
+        <h2 id="info-title">A demo, not a financial product.</h2>
+        <p>Every balance, point, level, and activity item on this page is sample data for interface exploration. Nothing here represents money, an offer, or a redeemable reward. No personal or financial information is collected.</p>
+        <button class="primary-button dialog-button">Got it</button>
+      </form>
+    </dialog>
+  </body>
+</html>
