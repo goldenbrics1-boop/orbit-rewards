@@ -1,27 +1,37 @@
-const STORAGE_KEY = "silverline-demo-products-v1";
+const STORAGE_KEY = "silverline-demo-products-v3";
 
 const starterProducts = [
   {
     id: "sample-001",
-    name: "Founders' Bitcoin Round",
+    name: "1 oz Silver Bitcoin Round",
     sku: "SL-BTC-001",
     price: 89,
-    weight: "1 troy oz",
-    purity: ".999 fine silver",
+    weight: "1 oz",
+    purity: "Fineness to verify",
     stock: 8,
     status: "active",
-    description: "A sample one-ounce round concept featuring a clean Bitcoin-inspired emblem and a finely textured field. Listing details and price are illustrative."
+    images: [
+      "assets/products/silver-bitcoin-round-obverse.jpg",
+      "assets/products/silver-bitcoin-round-reverse.jpg"
+    ],
+    imageLabels: ["Obverse", "Reverse"],
+    description: "A one-ounce silver Bitcoin round shown in the supplied obverse and reverse photos. Confirm exact weight, fineness, condition, and provenance before using this as a live listing."
   },
   {
     id: "sample-002",
-    name: "Satoshi Heritage Round",
+    name: "1 oz Gold Bitcoin Round",
     sku: "SL-BTC-002",
     price: 129,
-    weight: "1 troy oz",
-    purity: ".999 fine silver",
+    weight: "1 oz",
+    purity: "Gold content to verify",
     stock: 4,
     status: "active",
-    description: "A sample collector design with a detailed radial edge and a classic, balanced profile. Listing details and price are illustrative."
+    images: [
+      "assets/products/gold-bitcoin-round-obverse.jpg",
+      "assets/products/gold-bitcoin-round-slab.jpg"
+    ],
+    imageLabels: ["Obverse", "Slab"],
+    description: "A one-ounce gold Bitcoin round shown in the supplied obverse and slab photos. Confirm exact metal content, weight, condition, and provenance before using this as a live listing."
   },
   {
     id: "sample-003",
@@ -83,6 +93,8 @@ function isValidProduct(product) {
     && Number.isFinite(product.price)
     && Number.isInteger(product.stock)
     && product.stock >= 0
+    && (product.images === undefined || (Array.isArray(product.images) && product.images.every((image) => typeof image === "string" && image.startsWith("assets/products/"))))
+    && (product.imageLabels === undefined || (Array.isArray(product.imageLabels) && product.imageLabels.every((label) => typeof label === "string")))
     && (product.status === "active" || product.status === "draft");
 }
 
@@ -133,13 +145,20 @@ function coinArtwork(product, extraClass) {
     </div>`;
 }
 
+function productArtwork(product, extraClass) {
+    if (Array.isArray(product.images) && product.images.length > 0) {
+      return `<img class="product-photo ${extraClass || ""}" src="${escapeHtml(product.images[0])}" alt="${escapeHtml(product.name)} product photo" loading="lazy">`;
+    }
+    return coinArtwork(product, extraClass);
+}
+
 function productCard(product, index) {
   const id = encodeURIComponent(product.id);
   return `
     <article class="product-card">
       <a class="product-image-link" href="#/products/${id}" aria-label="View ${escapeHtml(product.name)}">
         <span class="product-index">0${index + 1}</span>
-        ${coinArtwork(product, "card-coin")}
+        ${productArtwork(product, "card-product-photo")}
         <span class="quick-view">View details <span aria-hidden="true">↗</span></span>
       </a>
       <div class="product-card-info">
@@ -199,18 +218,29 @@ function renderShop() {
   });
 }
 
-function renderProduct(id) {
+function renderProduct(id, selectedImageIndex) {
   const product = products.find((item) => item.id === id && item.status === "active");
   if (!product) {
     app.innerHTML = `<section class="not-found"><p class="eyebrow">NOT IN THIS COLLECTION</p><h1>We couldn't find that sample.</h1><a class="dark-button" href="#/">Return to the collection</a></section>`;
     return;
   }
 
+  const productImages = Array.isArray(product.images) ? product.images : [];
+  const activeImageIndex = Math.min(selectedImageIndex || 0, Math.max(productImages.length - 1, 0));
+  const imageLabel = (index) => product.imageLabels?.[index] || `Photo ${index + 1}`;
+  const gallery = productImages.length > 0
+    ? `<div class="detail-gallery">
+        <div class="detail-main-image"><img src="${escapeHtml(productImages[activeImageIndex])}" alt="${escapeHtml(product.name)} ${escapeHtml(imageLabel(activeImageIndex))} photo"></div>
+        <div class="gallery-thumbnails">${productImages.map((image, index) => `<button class="gallery-thumb ${index === activeImageIndex ? "is-selected" : ""}" type="button" data-action="select-product-image" data-index="${index}" aria-pressed="${index === activeImageIndex}" aria-label="Show ${escapeHtml(imageLabel(index))} photo"><img src="${escapeHtml(image)}" alt="" loading="lazy"></button>`).join("")}</div>
+        <span class="gallery-note">PHOTOS PROVIDED FOR THIS SAMPLE LISTING</span>
+      </div>`
+    : `<div class="detail-gallery">${coinArtwork(product, "detail-coin")}<span class="gallery-note">ILLUSTRATIVE DESIGN · NOT A PRODUCT PHOTO</span></div>`;
+
   app.innerHTML = `
     <div class="product-detail-page">
       <a class="back-link" href="#/">← Back to collection</a>
       <div class="product-detail-grid">
-        <div class="detail-gallery">${coinArtwork(product, "detail-coin")}<span class="gallery-note">ILLUSTRATIVE DESIGN · NOT A PRODUCT PHOTO</span></div>
+        ${gallery}
         <section class="detail-copy">
           <p class="eyebrow">SILVERLINE · SAMPLE ${escapeHtml(product.sku)}</p>
           <h1>${escapeHtml(product.name)}</h1>
@@ -379,7 +409,7 @@ function renderCart() {
   cartContent.innerHTML = `
     <div class="cart-items">${cartItems.map(({ product, quantity }) => `
       <div class="cart-item">
-        ${coinArtwork(product, "cart-coin")}
+        ${productArtwork(product, "cart-product-photo")}
         <div class="cart-item-copy"><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.weight)} · sample listing</small><span>${money(product.price)}</span>
           <div class="cart-quantity-control"><button type="button" data-action="cart-quantity" data-id="${escapeHtml(product.id)}" data-step="-1" aria-label="Remove one ${escapeHtml(product.name)}">−</button><span>${quantity}</span><button type="button" data-action="cart-quantity" data-id="${escapeHtml(product.id)}" data-step="1" aria-label="Add one ${escapeHtml(product.name)}">+</button><button class="remove-item" type="button" data-action="remove-cart" data-id="${escapeHtml(product.id)}">Remove</button></div>
         </div>
@@ -436,6 +466,16 @@ function handleAppClick(event) {
     renderCart();
   } else if (action === "close-cart") {
     cartDialog.close();
+  } else if (action === "select-product-image") {
+    const route = window.location.hash.slice(1);
+    if (route.startsWith("/products/")) {
+      try {
+        renderProduct(decodeURIComponent(route.slice("/products/".length)), Number(button.dataset.index));
+      } catch (error) {
+        console.error("Could not select the product photo.", error);
+        showToast("Could not open that product photo.");
+      }
+    }
   }
 }
 
@@ -465,7 +505,20 @@ function handleProductForm(event) {
   }
 
   const id = editingId || (crypto.randomUUID ? crypto.randomUUID() : `sample-${Date.now()}-${Math.random().toString(16).slice(2)}`);
-  const nextProduct = { id, name, sku, price, weight, purity, stock, status, description };
+  const existingProduct = editingId ? products.find((product) => product.id === editingId) : null;
+  const nextProduct = {
+    id,
+    name,
+    sku,
+    price,
+    weight,
+    purity,
+    stock,
+    status,
+    description,
+    ...(existingProduct?.images ? { images: existingProduct.images } : {}),
+    ...(existingProduct?.imageLabels ? { imageLabels: existingProduct.imageLabels } : {})
+  };
   const nextProducts = editingId
     ? products.map((product) => product.id === editingId ? nextProduct : product)
     : [...products, nextProduct];
