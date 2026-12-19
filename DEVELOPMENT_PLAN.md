@@ -1,10 +1,10 @@
-# Orbit Demo — Safe Development Plan
+# Silverline Storefront Concept — Safe Development Plan
 
 ## Product boundary
 
-Orbit is currently a static, fictional rewards-interface demo. Points, levels, streaks, and activity are sample data with no cash value. The demo does not create accounts, collect personal information, or support payments, deposits, withdrawals, identity checks, or software downloads.
+Silverline is currently a static storefront concept for collectible silver Bitcoin-inspired rounds. Product names, specifications, inventory, and prices are sample data and do not describe verified goods or live offers. The prototype does not create accounts, collect personal information, process payments, or support real orders or fulfillment.
 
-Do not present the demo as a live financial service or imply that sample points are redeemable.
+Do not present the demo as a live store or imply that sample listings are available to purchase.
 
 ## Phase 1: Define the real service before promotion
 
@@ -26,21 +26,20 @@ Do not present the demo as a live financial service or imply that sample points 
 
 ## Phase 3: Use trusted distribution and safe onboarding
 
-- Keep the current experience available as a browser-based demo.
+- Keep the current storefront available as a browser-based demo.
 - For a production app, distribute through official app stores or a standards-compliant PWA flow; do not bypass operating-system security warnings.
 - Use established authentication practices if accounts are later introduced.
 - Teach password hygiene, multi-factor authentication, link verification, and safe recovery practices. Never ask users to disclose passwords, one-time codes, or recovery phrases.
 
 **Gate:** Security and privacy review before collecting account data or releasing an app.
 
-## Phase 4: Keep rewards honest and bounded
+## Phase 4: Keep product claims accurate
 
-- Keep points fictional and non-redeemable in the demo.
-- If a legitimate rewards program is later approved, publish exact eligibility, caps, timing, funding, and redemption terms before launch.
-- Do not tie rewards to deposits, identity submission, or transaction volume unless independently reviewed, lawful in each region, fully funded, and described without misleading claims.
-- Show progress calculations that are internally consistent and explain what each level means.
+- Verify item authenticity, weight, purity, condition, pricing, availability, shipping, returns, and applicable disclosures before publishing any real listing.
+- Keep sample product details and prices clearly identified as illustrative.
+- Do not imply investment performance, guaranteed value, or affiliation with other brands or networks unless accurate and authorized.
 
-**Gate:** No real-value rewards until legal, operational, and financial reviews are complete.
+**Gate:** No live listings or purchases until inventory, claims, fulfillment, payment handling, and required legal review are ready.
 
 ## Phase 5: Validate and operate responsibly
 
@@ -51,14 +50,15 @@ Do not present the demo as a live financial service or imply that sample points 
 
 ## Current implementation
 
-- Responsive static dashboard with Overview, Activity, Milestones, and Learn views.
-- Sample-only points, check-in, and lesson interactions; changes reset on refresh.
+- Responsive sample storefront with product cards, individual product details, search, sample bag, and an inventory editor.
+- Product and inventory edits are saved only in the current browser's local storage; the admin has no authentication and is not shared across visitors.
+- No real checkout, payment processing, shipping, or inventory reservation.
 - Public preview: <https://goldenbrics1-boop.github.io/orbit-rewards/>
 
 ## Explicitly out of scope
 
 - Unsolicited mass outreach or ban-evasion tactics.
 - App-store or browser-security bypasses and direct sideloading instructions.
-- Fake or unverified payout, withdrawal, investment, or deposit-bonus claims.
+- Fake or unverified product, material, pricing, investment, or availability claims.
 - Collection of identity documents, biometric data, passwords, one-time codes, or recovery phrases in this demo.
 - Device fingerprinting or cross-account surveillance.
