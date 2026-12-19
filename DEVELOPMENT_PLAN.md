@@ -50,10 +50,11 @@ Do not present the demo as a live store or imply that sample listings are availa
 
 ## Current implementation
 
-- Responsive sample storefront with product cards, individual product details, search, sample bag, and an inventory editor.
+- The original Orbit Rewards concept is restored as the homepage; its points, activity, and levels remain fictional demo data.
+- The Silverline storefront is available at `shop.html`, linked from the dashboard, with product cards, individual product details, search, a sample bag, and an inventory editor.
 - Product and inventory edits are saved only in the current browser's local storage; the admin has no authentication and is not shared across visitors.
 - No real checkout, payment processing, shipping, or inventory reservation.
-- Public preview: <https://goldenbrics1-boop.github.io/orbit-rewards/>
+- Public preview: <https://goldenbrics1-boop.github.io/orbit-rewards/> (dashboard) and <https://goldenbrics1-boop.github.io/orbit-rewards/shop.html> (storefront).
 
 ## Explicitly out of scope
 
